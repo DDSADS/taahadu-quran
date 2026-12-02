@@ -107,6 +107,52 @@
  #pdfReport .pdf-footer{font-size:11px;text-align:center;color:#5c7968;padding:10px 4px 0;break-inside:avoid}
 }
 @media(max-width:580px){.cloud-form{grid-template-columns:1fr}.h-actions{flex-wrap:wrap}.cloud-form-actions .btn{flex:1}#cloudStatusTop{white-space:nowrap}}
+/* تحسين قابلية الاستخدام بيد واحدة على الشاشات الصغيرة (إصدار 2026-12-02) */
+@media (max-width:850px){
+  .main{padding-bottom:calc(112px + env(safe-area-inset-bottom));}
+  .mobile-nav .navbtn{min-height:56px;}
+  .student-controls .choice{min-height:48px;}
+  .daily-chips .chip{min-height:44px;}
+  .day-pager .btn{min-height:44px;}
+  .calendar-picker>summary{min-height:44px;}
+  .report-settings .btn.tiny,.student-manage .btn.tiny{min-height:44px;}
+  .cloud-form input{min-height:48px;}
+  .cloud-form-actions .btn{min-height:44px;}
+  .section-actions .search input{min-height:44px;}
+}
+@media (max-width:520px){
+  .main{padding:16px 12px calc(112px + env(safe-area-inset-bottom));}
+  .header{gap:9px;margin-bottom:12px;}
+  .header h1{font-size:23px;line-height:1.35;margin:1px 0 3px;}
+  .header p{font-size:11px;line-height:1.5;}
+  .eyebrow{font-size:10px;}
+  .h-actions{gap:7px;}
+  .h-actions .select-shell{min-height:44px;}
+  #backupQuick{display:none;} /* زر النسخ الاحتياطي متاح في إدارة الأعضاء */
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px;}
+  .stat:last-child{display:none;} /* عدد الأعضاء يظهر في زر «جميع الأعضاء» */
+  .stat{padding:11px 13px;border-radius:14px;}
+  .stat .number{font-size:32px;line-height:1.15;margin:5px 0;}
+  .stat .kicker{font-size:12px;}
+  .stat .hint{font-size:10px;}
+  .card{padding:13px;margin-bottom:12px;}
+  .card-title{margin-bottom:12px;}
+  .day-pager{padding:6px 5px;}
+  .day-pager .btn{padding:9px 6px;min-width:68px;font-size:11px;}
+  .student-row{padding:9px 2px;}
+  .student-row .stud-name{font-size:14px;}
+  .student-row .student-status:not(.tardy):not(.forgot){display:none;}
+  .student-row .student-controls{gap:7px;}
+  .student-controls .choice{font-size:13px;}
+  .daily-chips{gap:6px;}
+  .daily-chips .chip{padding:8px 11px;}
+  .search{min-height:44px;}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{transition-duration:0.01ms!important;animation-duration:0.01ms!important;}
+}
+
 </style>
 </head>
 <body>
@@ -2548,7 +2594,7 @@ function renderEntry(){
  <article class="card"><div class="card-title"><div><h2>تسجيل الأعضاء <span style="font-size:12px;color:#5e9370;white-space:nowrap">✓ الكل تم افتراضيًا</span></h2><p>المسجل اليوم: <strong style="color:#a66b22">${dayLate} تأخير</strong> · <strong style="color:#af5263">${dayForgot} نسيان</strong></p></div><div class="section-actions"><div class="search"><span class="search-icon">⌕</span><input type="search" placeholder="ابحث باسم العضو" id="studentSearch" value="${safe(ui.search)}" aria-label="البحث عن عضو" /></div></div></div>
  <div class="daily-chips" style="margin-bottom:14px"><button class="chip ${ui.onlyIssues?'':'active'}" data-filter="all">جميع الأعضاء (${currentStud.length})</button><button class="chip ${ui.onlyIssues?'active':''}" data-filter="issues">التأخير والنسيان (${dayLate+dayForgot})</button></div>
  <div class="student-head"><div>م</div><div>العضو</div><div>الحالة</div><div class="last">تغيير الحالة بنقرة</div></div><div id="studentRows">${renderStudentRows(currentStud)}</div></article>
- <div class="info-panel"><strong>طريقة العمل:</strong> كل الأعضاء يظهرون «تم» تلقائيًا، فلا تحتاج تضغط عليهم. اضغط «تأخير» أو «نسيان» عند حدوث الحالة، وللتراجع اضغط «✓ تم». التقارير تجمع التأخير والنسيان فقط، والتعديل يُحفظ في هذا الجهاز.</div>`
+ <div class="info-panel"><strong>طريقة العمل:</strong> كل الأعضاء يظهرون «تم» تلقائيًا، فلا تحتاج تضغط عليهم. اضغط «تأخير» أو «نسيان» عند حدوث الحالة، وللتراجع اضغط «✓ تم». التقارير تجمع التأخير والنسيان فقط، والتعديل يُحفظ فورًا على الجهاز ثم يتزامن عند تسجيل الدخول.</div>`
 }
 function renderStudentRows(students){
  const q=ui.search.trim();const filtered=students.filter(x=>(!q||x.name.includes(q))&&(!ui.onlyIssues||['ت','ن'].includes(onDay(x.id,ui.day))));
