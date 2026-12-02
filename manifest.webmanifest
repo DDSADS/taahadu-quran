@@ -1,0 +1,52 @@
+{
+  "id": "./",
+  "name": "تعاهدوا القرآن | متابعة الحلقة",
+  "short_name": "تعاهدوا القرآن",
+  "description": "تسجيل التأخير والنسيان ومشاركة ملخصات الحلقة بسهولة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./#/entry",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f5",
+  "theme_color": "#17453b",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "التسجيل اليومي",
+      "short_name": "التسجيل",
+      "url": "./#/entry",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "ملخص الشهر",
+      "short_name": "الملخص",
+      "url": "./#/summary",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
